@@ -4,7 +4,7 @@
 > арқылы есептеп, төмендегі кестеге жазыңыздар. Ойдан жазуға болмайды.
 > Калькулятордың скриншотын `docs/finops-calculator.png` деп сақтап, есептеу күнін көрсетіңіздер.
 
-**Есептеу күні:** ____.____.2026  **Аймақ (Region):** EU (Frankfurt) eu-central-1  **Валюта:** USD
+**Есептеу күні:** 09.12.2026  **Аймақ (Region):** EU (Frankfurt) eu-central-1  **Валюта:** USD
 
 ## 1. Калькуляторға енгізетін параметрлер
 
@@ -27,7 +27,7 @@
 | Nginx | ALB | 40.15 USD|
 | Мониторинг | CloudWatch | 3.00 USD|
 | Registry | ECR | 0.10 USD|
-| *Барлығы (айына)* | | 147.11 USD | 129.23 USD 17,88 USD
+| *Барлығы (айына)* | | 147.11 USD |
 | *Барлығы (жылына)* | | 1,765.32 USD |
 
 <img width="1919" height="1077" alt="image" src="https://github.com/user-attachments/assets/dd4ecde5-32aa-47e9-8e03-2041f0aaabda" />
