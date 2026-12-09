@@ -1,4 +1,4 @@
-# FinOps: жүйенің бұлттағы баламасының айлық бағасы
+<img width="1918" height="827" alt="image" src="https://github.com/user-attachments/assets/37172e7a-4363-4956-9cb1-756794242ccc" /># FinOps: жүйенің бұлттағы баламасының айлық бағасы
 
 > **Маңызды:** бағаларды өздеріңіз **AWS Pricing Calculator** (https://calculator.aws, аккаунтсыз)
 > арқылы есептеп, төмендегі кестеге жазыңыздар. Ойдан жазуға болмайды.
@@ -21,13 +21,13 @@
 
 | Локальді компонент | Cloud қызметі | Айлық баға (USD) |
 |---|---|---|
-| app × 2 | EC2 t3.small × 2 + EBS | |
-| PostgreSQL | RDS db.t3.micro | |
-| MinIO | S3 Standard | |
-| Nginx | ALB | |
-| Мониторинг | CloudWatch | |
-| Registry | ECR | |
-| **Барлығы** | | |
+| app × 2 | EC2 t3.small × 2 + EBS | 19.42 USD|
+| PostgreSQL | RDS db.t3.micro | 64.66 USD|
+| MinIO | S3 Standard | 0.35 USD|
+| Nginx | ALB | 40.15 USD|
+| Мониторинг | CloudWatch | 3.00 USD|
+| Registry | ECR | 0.10 USD|
+| **Барлығы** | | 1,532.16 USD|
 
 ## 3. Шығынды азайту шаралары
 
