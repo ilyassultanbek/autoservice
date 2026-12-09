@@ -29,6 +29,9 @@
 | Registry | ECR | 0.10 USD|
 | **Барлығы** | | 1,532.16 USD|
 
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/9894300c-b3a3-47ca-afa8-33ca9ab18fc0" />
+
+
 ## 3. Шығынды азайту шаралары
 
 1. **Reserved Instances / Savings Plans (1 жыл).** Жүйе тәулік бойы жұмыс істейді, жүктемесі тұрақты.
