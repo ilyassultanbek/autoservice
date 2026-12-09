@@ -1,4 +1,4 @@
-<img width="1918" height="827" alt="image" src="https://github.com/user-attachments/assets/37172e7a-4363-4956-9cb1-756794242ccc" /># FinOps: жүйенің бұлттағы баламасының айлық бағасы
+# FinOps: жүйенің бұлттағы баламасының айлық бағасы
 
 > **Маңызды:** бағаларды өздеріңіз **AWS Pricing Calculator** (https://calculator.aws, аккаунтсыз)
 > арқылы есептеп, төмендегі кестеге жазыңыздар. Ойдан жазуға болмайды.
