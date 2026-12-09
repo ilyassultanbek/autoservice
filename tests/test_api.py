@@ -71,8 +71,9 @@ def test_file_upload_saves_link_in_db(client, car, monkeypatch):
 
 # ---------- 1.1.0: статистика ----------
 def test_stats(client, car):
-    client.post("/orders", json={"car_id": car["id"], "description": "А", "status": "done", "price": 1000})
-    client.post("/orders", json={"car_id": car["id"], "description": "Б", "status": "new", "price": 500})
+    r1 = client.post("/orders", json={"car_id": car["id"], "description": "Май ауыстыру", "status": "done", "price": 1000})
+    r2 = client.post("/orders", json={"car_id": car["id"], "description": "Тежегіш жөндеу", "status": "new", "price": 500})
+    assert r1.status_code == 201 and r2.status_code == 201
     s = client.get("/stats").json()
     assert s["cars_total"] == 1
     assert s["orders_total"] == 2
