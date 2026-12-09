@@ -1,0 +1,599 @@
+{
+  "info": {
+    "name": "Автосервис API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "user",
+      "value": "Ilyas"
+    },
+    {
+      "key": "api_key",
+      "value": "admin-key-ChangeMe-123"
+    },
+    {
+      "key": "viewer_key",
+      "value": "viewer-key-ChangeMe-123"
+    }
+  ],
+  "item": [
+    {
+      "name": "0. Қызметтік",
+      "item": [
+        {
+          "name": "Health",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-User",
+                "value": "{{user}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/health",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "health"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Metrics",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-User",
+                "value": "{{user}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/metrics",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "metrics"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "1. Көліктер (cars)",
+      "item": [
+        {
+          "name": "Көлік қосу",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-User",
+                "value": "{{user}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-API-Key",
+                "value": "{{api_key}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/cars",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "cars"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"plate_number\": \"123ABC02\",\n  \"brand\": \"Toyota\",\n  \"model\": \"Camry\",\n  \"year\": 2018,\n  \"owner_name\": \"Асқар Серікұлы\",\n  \"owner_phone\": \"+77011234567\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Көліктер тізімі",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-User",
+                "value": "{{user}}"
+              },
+              {
+                "key": "X-API-Key",
+                "value": "{{api_key}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/cars",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "cars"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Бір көлік",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-User",
+                "value": "{{user}}"
+              },
+              {
+                "key": "X-API-Key",
+                "value": "{{api_key}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/cars/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "cars",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Көлікті өзгерту",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-User",
+                "value": "{{user}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-API-Key",
+                "value": "{{api_key}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/cars/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "cars",
+                "1"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"plate_number\": \"123ABC02\",\n  \"brand\": \"Toyota\",\n  \"model\": \"Camry\",\n  \"year\": 2019,\n  \"owner_name\": \"Асқар Серікұлы\",\n  \"owner_phone\": \"+77017654321\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Көлікті өшіру",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "X-User",
+                "value": "{{user}}"
+              },
+              {
+                "key": "X-API-Key",
+                "value": "{{api_key}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/cars/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "cars",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Валидация қатесі (422 күтіледі)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-User",
+                "value": "{{user}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-API-Key",
+                "value": "{{api_key}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/cars",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "cars"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"plate_number\": \"777XYZ02\",\n  \"brand\": \"Toyota\",\n  \"model\": \"Camry\",\n  \"year\": 1800,\n  \"owner_name\": \"Асқар Серікұлы\",\n  \"owner_phone\": \"abc\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Тапсырыстар (orders)",
+      "item": [
+        {
+          "name": "Тапсырыс қосу",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-User",
+                "value": "{{user}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-API-Key",
+                "value": "{{api_key}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/orders",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "orders"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"car_id\": 1,\n  \"description\": \"Май мен сүзгіні ауыстыру\",\n  \"status\": \"new\",\n  \"price\": 25000\n}"
+            }
+          }
+        },
+        {
+          "name": "Тапсырыстар тізімі",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-User",
+                "value": "{{user}}"
+              },
+              {
+                "key": "X-API-Key",
+                "value": "{{api_key}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/orders",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "orders"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Сүзгі: car_id және status",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-User",
+                "value": "{{user}}"
+              },
+              {
+                "key": "X-API-Key",
+                "value": "{{api_key}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/orders?car_id=1&status=new",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "orders"
+              ],
+              "query": [
+                {
+                  "key": "car_id",
+                  "value": "1"
+                },
+                {
+                  "key": "status",
+                  "value": "new"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Бір тапсырыс",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-User",
+                "value": "{{user}}"
+              },
+              {
+                "key": "X-API-Key",
+                "value": "{{api_key}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/orders/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "orders",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Тапсырысты өзгерту",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-User",
+                "value": "{{user}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-API-Key",
+                "value": "{{api_key}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/orders/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "orders",
+                "1"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"car_id\": 1,\n  \"description\": \"Май мен сүзгіні ауыстыру\",\n  \"status\": \"done\",\n  \"price\": 27000\n}"
+            }
+          }
+        },
+        {
+          "name": "Тапсырысты өшіру",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "X-User",
+                "value": "{{user}}"
+              },
+              {
+                "key": "X-API-Key",
+                "value": "{{api_key}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/orders/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "orders",
+                "1"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Файлдар (MinIO)",
+      "item": [
+        {
+          "name": "Файл жүктеу",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-User",
+                "value": "{{user}}"
+              },
+              {
+                "key": "X-API-Key",
+                "value": "{{api_key}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/orders/1/file",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "orders",
+                "1",
+                "file"
+              ]
+            },
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Файлды жүктеп алу",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-User",
+                "value": "{{user}}"
+              },
+              {
+                "key": "X-API-Key",
+                "value": "{{api_key}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/orders/1/file",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "orders",
+                "1",
+                "file"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Статистика және аутентификация",
+      "item": [
+        {
+          "name": "Статистика (1.1.0)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-API-Key",
+                "value": "{{api_key}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/stats",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "stats"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Кілтсіз сұраныс (401 күтіледі)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/cars",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "cars"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Viewer оқиды (200)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-API-Key",
+                "value": "{{viewer_key}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/cars",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "cars"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Viewer жаза алмайды (403 күтіледі)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-API-Key",
+                "value": "{{viewer_key}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/cars",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "cars"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"plate_number\": \"555KZT02\",\n  \"brand\": \"Lada\",\n  \"model\": \"Vesta\",\n  \"year\": 2020,\n  \"owner_name\": \"Тест\",\n  \"owner_phone\": \"+77010000000\"\n}"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+# Бұл файлды terraform.tfvars деп көшіріп, парольдерді өзгертіңіз.
+# terraform.tfvars Git-ке ЖҮКТЕЛМЕЙДІ (.gitignore-да *.tfvars).
+
+postgres_password   = "ChangeMe_tf_db_123"
+minio_root_password = "ChangeMe_tf_minio_123"

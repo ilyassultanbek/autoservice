@@ -1,0 +1,17 @@
+.env
+.git
+.github
+__pycache__
+*.pyc
+.venv
+venv
+terraform
+nginx
+minio
+monitoring
+postman
+scripts
+docs
+tests
+requirements-dev.txt
+README.md
