@@ -49,4 +49,4 @@ S3 API-ін, `MINIO_*` баптауларын және `mc` командалар
 |---|---|
 | | Backend: API, DB, MinIO |
 | | DevOps: compose, Nginx, Terraform, registry, мониторинг |
-| | Қауіпсіздік, FinOps, құжаттама |
+| Оңғарова Құралай | Қауіпсіздік, FinOps, құжаттама |
