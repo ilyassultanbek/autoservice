@@ -1,0 +1,53 @@
+# CI: build → test → scan → push
+#   - әр push/PR: тесттер + кескін жинау + Trivy сканері
+#   - v* тегі (мыс. v1.1.0) push жасалса: Docker Hub-қа нақты нұсқамен жіберу
+# Docker Hub-қа push үшін репо Settings → Secrets → Actions ішінде:
+#   DOCKERHUB_USERNAME, DOCKERHUB_TOKEN
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt -r requirements-dev.txt
+      - run: pytest -v
+
+  build-scan-push:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build
+        run: docker build -t autoservice-api:ci .
+
+      - name: Trivy scan (HIGH, CRITICAL)
+        run: |
+          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock \
+            aquasec/trivy:latest image --severity HIGH,CRITICAL --no-progress \
+            --exit-code 0 autoservice-api:ci
+
+      - name: Docker Hub login
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Push
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          IMAGE="${{ secrets.DOCKERHUB_USERNAME }}/autoservice-api:${VERSION}"
+          docker tag autoservice-api:ci "$IMAGE"
+          docker push "$IMAGE"
