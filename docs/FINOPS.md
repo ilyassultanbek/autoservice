@@ -21,21 +21,24 @@
 
 | Локальді компонент | Cloud қызметі | Айлық баға (USD) |
 |---|---|---|
-| app × 2 | EC2 t3.small × 2 + EBS | 19.42 USD|
+| app × 2 | EC2 t3.small × 2 + EBS | 38.85 USD|
 | PostgreSQL | RDS db.t3.micro | 64.66 USD|
 | MinIO | S3 Standard | 0.35 USD|
 | Nginx | ALB | 40.15 USD|
 | Мониторинг | CloudWatch | 3.00 USD|
 | Registry | ECR | 0.10 USD|
-| **Барлығы** | | 1,532.16 USD|
+| *Барлығы (айына)* | | 147.11 USD | 129.23 USD 17,88 USD
+| *Барлығы (жылына)* | | 1,765.32 USD |
 
-<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/9894300c-b3a3-47ca-afa8-33ca9ab18fc0" />
+<img width="1919" height="1077" alt="image" src="https://github.com/user-attachments/assets/dd4ecde5-32aa-47e9-8e03-2041f0aaabda" />
+
 
 
 ## 3. Шығынды азайту шаралары
+<img width="1917" height="1079" alt="image" src="https://github.com/user-attachments/assets/20a00bd6-d0ed-4c58-981e-1c7f6958466a" />
 
 1. **Reserved Instances / Savings Plans (1 жыл).** Жүйе тәулік бойы жұмыс істейді, жүктемесі тұрақты.
-   Калькуляторда EC2 мен RDS үшін «1-year reserved, no upfront» таңдап, айырмасын жазыңыз: ____ USD үнем.
+   Калькуляторда EC2 мен RDS үшін «1-year reserved, no upfront» таңдап, айырмасын жазыңыз:  айына 147.11 USD - 129.23 USD = 17,88 USD үнем, жылына 1,765.32 USD - 1,550.76 USD = 214,56 USD үнем.
 2. **Түнде және демалыста автоматты тоқтату.** Автосервис 09:00–20:00 жұмыс істейді. Тест/dev ортасын
    айына 11 сағ × 22 күн = ~242 сағ жұмыс істетсек, 730 сағатпен салыстырғанда ~67% аз.
    (AWS Instance Scheduler немесе Lambda + EventBridge арқылы.)
