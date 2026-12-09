@@ -47,3 +47,15 @@ Docker Hub логині мен токені кодта сақталмайды. �
 
 Registry-де ескі нұсқалар тегімен сақталатындықтан, rollback дегеніміз
 жай ғана ескі тегке қайта ауысу.
+
+
+## Дәлелдер (скриншоттар)
+
+| Не көрсетеді | Файл |
+|---|---|
+| CI жасыл: test және build-scan-push | ![](ci-green.png) |
+| build-scan-push қадамдары (Build, Trivy) | ![](ci-steps.png) |
+| CI тарихы: #1 қызыл, түзетілгеннен кейін жасыл | ![](ci-runs.png) |
+| v1.1.0 тегінде Docker Hub login мен Push орындалды | ![](ci-push-v1.1.0.png) |
+| v1.1.0 релизі | ![](release-v1.1.0.png) |
+| Docker Hub: 1.0.0 және 1.1.0 қатар тұр | ![](dockerhub-tags.png) |
